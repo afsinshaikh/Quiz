@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Scores</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* Extra styles for Scores page */
+    h2 {
+      color: #ff0080;
+      text-shadow: 2px 2px #f5a623;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: linear-gradient(90deg, #f5a623, #00c3ff, #ff0080);
+      color: #fff;
+      font-weight: bold;
+      margin: 12px 0;
+      padding: 15px 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    li:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 25px;
+      margin-right: 20px;
+      color: #ff0080;
+      font-weight: bold;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #00c3ff;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 90%;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      margin: 50px auto;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎉 Your Quiz Scores 🎉</h2>
+    <% if (scores.length === 0) { %>
+      <p>You haven't attempted any quiz yet!</p>
+    <% } else { %>
+      <ul>
+        <% scores.forEach(s => { %>
+          <li>
+            Score: <%= s.score %> / <%= s.total %>  
+            | Date: <%= new Date(s.date).toLocaleString() %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <a href="/quiz">Take Another Quiz</a>
+    <a href="/logout">Logout</a>
+  </div>
+</body>
+</html>

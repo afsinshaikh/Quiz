@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Programming Quiz</h2>
+    <form method="POST" action="/submit">
+      <% questions.forEach((q, i) => { %>
+        <div class="question">
+          <p><strong>Q<%= i+1 %>: <%= q.question %></strong></p>
+          <div class="options">
+            <% q.options.forEach(opt => { %>
+              <label>
+                <input type="radio" name="q<%= i %>" value="<%= opt %>" required> <%= opt %>
+              </label><br>
+            <% }) %>
+          </div>
+        </div>
+      <% }) %>
+      <button type="submit">Submit Quiz</button>
+    </form>
+    <a href="/logout">Logout</a>
+  </div>
+</body>
+</html>

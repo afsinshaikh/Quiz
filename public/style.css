@@ -1,0 +1,100 @@
+/* General */
+body {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: linear-gradient(135deg, #f5a623, #ff0080, #00c3ff);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container */
+.container {
+  max-width: 800px;
+  width: 90%;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  animation: popIn 0.5s ease-in-out;
+}
+
+/* Heading */
+h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #ff0080;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px #f5a623;
+}
+
+/* Question */
+.question {
+  margin-bottom: 25px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+/* Options */
+.options label {
+  display: block;
+  background: #f5a623;
+  margin: 8px 0;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.options input[type="radio"] {
+  margin-right: 10px;
+}
+
+.options label:hover {
+  background: #ff0080;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* Button */
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ff0080, #f5a623, #00c3ff);
+  border: none;
+  border-radius: 15px;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Logout link */
+a {
+  display: inline-block;
+  margin-top: 25px;
+  color: #ff0080;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #00c3ff;
+}
+
+/* Animations */
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
